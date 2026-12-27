@@ -15,9 +15,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build for Geometry Dash 2.2074
+        id: build
         uses: geode-sdk/build-geode-mod@main
         with:
           sdk: given
           target: Android64
           build-config: Release
-          upload: true
+
+      - name: Upload compiled Geode package
+        uses: actions/upload-artifact@v4
+        with:
+          name: geode-build-android64
+          path: ${{ steps.build.outputs.build-output }}
+          if-no-files-found: error
